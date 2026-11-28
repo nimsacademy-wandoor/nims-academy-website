@@ -58,14 +58,11 @@ nav a:hover,nav a.on{border-color:var(--s);color:var(--p)}nav a.btn{color:#fff;b
 .about-reasons .check{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 24px;margin:0}
 .about-reasons .check li{min-width:0}
 .about-cta{margin-top:26px}
-.recognition-window{overflow:hidden;margin:28px calc((min(1160px,calc(100vw - 40px)) - 100vw)/2);padding:12px max(20px,calc((100vw - 1160px)/2));}
+.recognition-window{overflow:hidden;margin:28px calc((min(1160px,calc(100vw - 40px)) - 100vw)/2);padding:12px max(20px,calc((100vw - 1160px)/2))}
 .recognition-track{display:flex;width:max-content;animation:recognition-loop 32s linear infinite}
-.recognition-group{display:flex;gap:20px;padding-right:20px}
-.recognition-card{display:grid;place-items:center;width:clamp(240px,26vw,320px);min-height:190px;padding:28px;border-radius:var(--r);background:#123B70;color:#fff;box-shadow:0 8px 26px rgba(18,59,112,.18)}
-.recognition-card:nth-child(4n + 2){background:#1E5AA0}
-.recognition-card:nth-child(4n + 3){background:#174A83}
-.recognition-card:nth-child(4n + 4){background:#245B95}
-.recognition-card h3{margin:0;text-align:center;font-size:clamp(1.65rem,3vw,2.2rem);line-height:1.25;font-weight:750}
+.recognition-group{display:flex;flex:none;gap:20px;padding-right:20px}
+.recognition-card{display:grid;place-items:center;flex:none;width:clamp(220px,24vw,300px);min-height:190px;padding:20px;border:1px solid var(--bd);border-radius:var(--r);background:#fff;box-shadow:var(--sh)}
+.recognition-card img{width:100%;height:145px;object-fit:contain}
 @keyframes recognition-loop{to{transform:translateX(-50%)}}
 .principal-content{max-width:760px;margin:0 auto;padding:40px 24px;text-align:center;background:#fff;border:1px solid var(--bd);border-radius:var(--r);box-shadow:var(--sh)}
 .principal-content h2{margin-bottom:20px}
@@ -119,5 +116,6 @@ nav.open{max-height:90vh;visibility:visible;opacity:1}nav a{padding:12px 0}}
 @media(max-width:960px){.about-points{grid-template-columns:repeat(2,minmax(0,1fr))}.about-point:last-child{grid-column:1/-1}}
 @media(max-width:560px){.c4,.c3,.steps,.fgrid,.strip ul,.about-points,.about-reasons .check{grid-template-columns:minmax(0,1fr)}.about-point:last-child{grid-column:auto}.sec{padding:52px 0}.actions .btn{width:100%}.bname small{display:none}}
 @media(max-width:560px){.hero{min-height:540px;padding:64px 0;background-position:38% center}.hero .lead{font-size:1.05rem}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}.recognition-window{overflow:visible;margin:28px 0;padding:0}.recognition-track{display:block;width:auto}.recognition-group{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:0}.recognition-group[aria-hidden=true]{display:none}.recognition-card{width:100%}}
-@media(max-width:560px){.recognition-card{width:min(78vw,320px);min-height:160px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}.recognition-window{overflow:visible;margin:28px 0;padding:0}.recognition-track{display:block;width:auto}.recognition-group{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:0}.recognition-group[aria-hidden=true]{display:none}.recognition-card{width:auto}}
+@media(max-width:960px){.recognition-card{width:clamp(220px,32vw,280px)}}
+@media(max-width:560px){.recognition-window{margin:28px calc((min(1160px,calc(100vw - 40px)) - 100vw)/2);padding:12px 20px}.recognition-card{width:min(78vw,300px);min-height:160px;padding:14px}.recognition-card img{height:120px}}
