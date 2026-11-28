@@ -13,22 +13,22 @@ const COURSES = [
   {
     code: 'GNM',
     img: 'assets/images/gnm.jpg',
-    desc: 'Learn about the General Nursing and Midwifery programme, subject to confirmation of the official course title and programme details.'
+    desc: 'A three-year General Nursing and Midwifery programme for students who have completed Plus Two in any group.'
   },
   {
     code: 'ANM',
-    img: 'assets/images/anm.jfif',
-    desc: 'Explore the ANM programme and contact NIMS Academy for verified course information.'
+    img: 'assets/images/anm.jpg',
+    desc: 'A two-year Auxiliary Nursing and Midwifery programme for students who have completed Class 10 or Plus Two.'
   },
   {
     code: 'DHA',
-    img: 'assets/images/dha.jpg',
-    desc: 'Discover the DHA programme, its official course details and admission requirements.'
+    img: 'assets/images/dha.png',
+    desc: 'A one-year Diploma in Hospital Administration for students who have completed Plus Two.'
   },
   {
     code: 'DPA',
-    img: 'assets/images/course-dpa.jpg',
-    desc: 'Learn about the DPA programme and request the latest information from the admissions office.'
+    img: 'assets/images/dpa.png',
+    desc: 'A two-year Diploma in Pharmacy Assistant for students who have completed Plus Two.'
   }
 ];
 
@@ -40,12 +40,6 @@ const WHY = [
   ['<path d="M4 21V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v16M2 21h20M9 21v-5h6v5"/><path d="M10 7h4m-2-2v4"/>','Hospital-based clinical training'],
   ['<path d="M20.8 8.8c0 5.1-8.8 10.2-8.8 10.2S3.2 13.9 3.2 8.8a4.3 4.3 0 0 1 8.8-1.2 4.3 4.3 0 0 1 8.8 1.2Z"/>','Compassionate and ethical healthcare professionals']
 ];
-const FAC = [
-  ['Modern Classrooms','classroom.jpg','Comfortable learning spaces for academic study.'],
-  ['Expert Faculty','faculty.jpg','Guidance from the institute\'s teaching team.'],
-  ['Modern Laboratories','laboratory.jpg','Hands-on practical learning environments.'],
-  ['Library and Learning Resources','library.jpg','Resources to support study and research.'],
-  ['Hospital Clinical Training','clinical-learning.jpg','Clinical learning at NIMS Hospital.']];
 const FAQ = [
  ['Which courses are offered at NIMS Academy?','GNM, ANM, DHA and DPA.'],
  ['How can I apply for admission?','Use the enquiry form on this page, or call/WhatsApp +91 8281840022. The admissions office will guide you.'],
@@ -55,6 +49,46 @@ const FAQ = [
  ['How can I contact the admissions office?','Call +91 8281840022, WhatsApp the same number, or email nimsacademy@gmail.com.'],
  ['How can I obtain the course brochure?','Use the Download Course Brochure button in the Admissions section once the brochure has been uploaded; otherwise contact the admissions office.'],
  ['What are the course durations and fees?','Please contact the admissions office for the latest course-specific duration and fee details.']];
+const COURSE_DETAILS = {
+  GNM: {
+    name: 'General Nursing and Midwifery',
+    duration: '3 years',
+    eligibility: 'Plus Two (Class 12) in any group.',
+    overview: [
+      'Year 1 (The Basics): Learn how the human body works (Anatomy & Physiology), basic nursing care, hygiene, nutrition, and first aid.',
+      'Year 2 (Medical Care): Learn how to care for adult patients with various diseases, children (pediatrics), and mental health patients (psychiatry).',
+      'Year 3 (Specialized Care): Focus heavily on pregnancy, childbirth, newborn care (midwifery), and public health in communities.',
+      'Internship: Work directly in hospital wards, operating theaters, and emergency rooms to gain real-world experience.'
+    ]
+  },
+  ANM: {
+    name: 'Auxiliary Nursing and Midwifery',
+    duration: '2 years',
+    eligibility: 'Class 10 or Plus Two (Class 12).',
+    overview: [
+      'Basic Healthcare: Learn essential nursing care and first aid.',
+      'Mother & Child Care: Focus on maternal and child health and wellness.',
+      'Community Support: Learn to provide healthcare support in local health centers and communities.'
+    ]
+  },
+  DHA: {
+    name: 'Diploma in Hospital Administration',
+    duration: '1 year',
+    eligibility: 'Plus Two (Class 12).',
+    overview: [
+      'A one-year course designed to teach you how to manage the business, operational, and administrative sides of hospitals and healthcare facilities.'
+    ]
+  },
+  DPA: {
+    name: 'Diploma in Pharmacy Assistant',
+    duration: '2 years',
+    eligibility: 'Plus Two (Class 12).',
+    overview: [
+      'Prepares students to support licensed pharmacists in retail pharmacies, hospitals, clinics, and pharmaceutical distribution companies.',
+      'Focuses on basic pharmaceutical knowledge, drug inventory management, prescription handling, and customer care.'
+    ]
+  }
+};
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -66,11 +100,11 @@ const imgHtml = (src, alt, lazy = true) => `<figure class="ph"><img ${lazy ? 'lo
 /* Render sections */
 function render() {
   $('#courseGrid').append(...COURSES.map(c => el(`<article class="card course-card reveal">
+    ${c.code === 'GNM' ? imgHtml(c.img, 'Nursing students practicing midwifery skills') : c.code === 'ANM' ? imgHtml(c.img, 'ANM nursing students caring for a newborn') : c.code === 'DHA' ? imgHtml(c.img, 'Healthcare professionals discussing hospital administration') : c.code === 'DPA' ? imgHtml(c.img, 'Pharmacy assistant selecting medicine in a pharmacy') : ''}
     <div class="body"><h3>${c.code}</h3><p>${c.desc}</p><div class="row">
     <button class="btn ghost sm" data-course="${c.code}">View Course Details</button>
     <button class="btn sm" data-enq="${c.code}">Enquire Now</button></div></div></article>`)));
   $('#whyGrid').append(...WHY.map(w => el(`<div class="card why reveal"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false">${w[0]}</svg></span><h3>${w[1]}</h3></div>`)));
-  $('#facGrid').append(...FAC.map(f => el(`<article class="card reveal">${imgHtml('assets/images/' + f[1], f[0] + ' (placeholder)')}<div class="body"><h3>${f[0]}</h3><p>${f[2]}</p></div></article>`)));
   $('#faqList').append(...FAQ.map((f, i) => el(`<div class="faq-item"><h3 style="margin:0"><button class="fq" aria-expanded="false" aria-controls="fa${i}" id="fq${i}">${f[0]}</button></h3><div class="fa" id="fa${i}" role="region" aria-labelledby="fq${i}" hidden>${f[1]}</div></div>`)));
   $$('#faqList .faq-item').forEach(i => i.style.cssText = 'border:1px solid var(--bd);border-radius:12px;margin-bottom:10px;background:#fff');
 }
@@ -138,7 +172,19 @@ function dialogs() {
   d.addEventListener('close', () => { body.innerHTML = ''; opener?.focus(); });
   document.addEventListener('click', e => {
     const c = e.target.closest('[data-course]'), q = e.target.closest('[data-enq]');
-    if (c) open(`<h3 id="ct">${c.dataset.course}</h3><dl><dt>Official course name</dt><dd>[ADD CONFIRMED FULL COURSE NAME]</dd><dt>Duration</dt><dd>[ADD CONFIRMED DURATION]</dd><dt>Eligibility</dt><dd>[ADD COURSE-SPECIFIC ELIGIBILITY]</dd><dt>Course overview</dt><dd>[ADD APPROVED DESCRIPTION]</dd><dt>Fee information</dt><dd>[ADD ONLY IF PROVIDED BY THE INSTITUTE]</dd></dl>`, c);
+    if (c) {
+      const details = COURSE_DETAILS[c.dataset.course];
+      if (details) {
+        open(`<h3 id="ct">${esc(c.dataset.course)}</h3><dl>
+          <dt>Official course name</dt><dd>${esc(details.name)}</dd>
+          <dt>Duration</dt><dd>${esc(details.duration)}</dd>
+          <dt>Eligibility</dt><dd>${esc(details.eligibility)}</dd>
+          <dt>Course overview</dt><dd><ul>${details.overview.map(item => `<li>${esc(item)}</li>`).join('')}</ul></dd>
+        </dl>`, c);
+      } else {
+        open(`<h3 id="ct">${esc(c.dataset.course)}</h3><dl><dt>Official course name</dt><dd>[ADD CONFIRMED FULL COURSE NAME]</dd><dt>Duration</dt><dd>[ADD CONFIRMED DURATION]</dd><dt>Eligibility</dt><dd>[ADD COURSE-SPECIFIC ELIGIBILITY]</dd><dt>Course overview</dt><dd>[ADD APPROVED DESCRIPTION]</dd><dt>Fee information</dt><dd>[ADD ONLY IF PROVIDED BY THE INSTITUTE]</dd></dl>`, c);
+      }
+    }
     else if (q) { e.preventDefault(); d.open && d.close(); $('#fCourse').value = q.dataset.enq;
       open(`<h3>Enquire about ${q.dataset.enq}</h3><p>Send a quick WhatsApp message or complete the full enquiry form.</p><div class="actions"><a class="btn" target="_blank" rel="noopener" href="${waUrl(`Hello, I would like to enquire about the ${q.dataset.enq} course at NIMS Academy.`)}">Enquire on WhatsApp</a><a class="btn ghost" href="#enquiry" id="toForm">Use the form</a></div>`, q);
       $('#toForm').addEventListener('click', () => d.close()); }
