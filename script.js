@@ -95,12 +95,12 @@ const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const el = (h) => { const t = document.createElement('template'); t.innerHTML = h.trim(); return t.content.firstChild; };
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const waUrl = text => `https://wa.me/${CONFIG.whatsapp}` + (text ? `?text=${encodeURIComponent(text)}` : '');
-const imgHtml = (src, alt, lazy = true) => `<figure class="ph"><img ${lazy ? 'loading="lazy"' : ''} src="${src}" width="640" height="400" alt="${esc(alt)}"></figure>`;
+const imgHtml = (src, alt, lazy = true) => `<figure class="ph"><img ${lazy ? 'loading="lazy"' : ''} decoding="async" src="${src}" width="640" height="400" alt="${esc(alt)}"></figure>`;
 
 /* Render sections */
 function render() {
-  $('#courseGrid').append(...COURSES.map(c => el(`<article class="card course-card reveal">
-    ${c.code === 'GNM' ? imgHtml(c.img, 'Nursing students practicing midwifery skills') : c.code === 'ANM' ? imgHtml(c.img, 'ANM nursing students caring for a newborn') : c.code === 'DHA' ? imgHtml(c.img, 'Healthcare professionals discussing hospital administration') : c.code === 'DPA' ? imgHtml(c.img, 'Pharmacy assistant selecting medicine in a pharmacy') : ''}
+  if (!$('#courseGrid').children.length) $('#courseGrid').append(...COURSES.map(c => el(`<article class="card course-card reveal" id="course-${c.code.toLowerCase()}">
+    ${c.code === 'GNM' ? imgHtml(c.img, 'General Nursing and Midwifery GNM course at NIMS Academy, Wandoor') : c.code === 'ANM' ? imgHtml(c.img, 'Auxiliary Nursing and Midwifery ANM course at NIMS Academy, Wandoor') : c.code === 'DHA' ? imgHtml(c.img, 'Diploma in Hospital Administration course at NIMS Academy, Wandoor') : c.code === 'DPA' ? imgHtml(c.img, 'Diploma in Pharmacy Assistant course at NIMS Academy, Wandoor') : ''}
     <div class="body"><h3>${c.code}</h3><p>${c.desc}</p><div class="row">
     <button class="btn ghost sm" data-course="${c.code}">View Course Details</button>
     <button class="btn sm" data-enq="${c.code}">Enquire Now</button></div></div></article>`)));
